@@ -1,0 +1,74 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="HomeMasterPage.master.cs" Inherits="HomeMasterPage" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Online Auction | Premium Experience</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Bootstrap CSS (CDN) -->
+    <link href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Custom Premium CSS -->
+    <link href="css/style.css" rel="stylesheet" />
+    <asp:ContentPlaceHolder id="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body class="animate-fade">
+    <form id="form1" runat="server">
+        <nav class="navbar navbar-inverse navbar-fixed-top">
+            <div class="container-fluid">
+                <div class="navbar-header">
+                    <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+                    <a class="navbar-brand" href="HomePage.aspx">AUCTION.IO</a>
+                </div>
+                <div class="collapse navbar-collapse" id="myNavbar">
+                    <ul class="nav navbar-nav navbar-right">
+                        <li><a href="HomePage.aspx" class="nav-link">Home</a></li>
+                        <li><a href="ProductsPage.aspx" class="nav-link">Browse Auctions</a></li>
+                        <li><a href="AboutPage.aspx" class="nav-link">About</a></li>
+                        <% if (Session["Username"] == null) { %>
+                            <li><a href="LoginPage.aspx" class="nav-link">Login</a></li>
+                            <li><a href="RegistrationPage.aspx" class="button-register nav-link">Register</a></li>
+                        <% } else { %>
+                            <% if (Session["Username"].ToString() == "admin") { %>
+                                <li><a href="AdminUsers.aspx" class="nav-link">Manage Users</a></li>
+                                <li><a href="AdminBids.aspx" class="nav-link">Manage Bids</a></li>
+                                <li><a href="AdminSelling.aspx" class="nav-link">Manage Inventory</a></li>
+                                <li><span class="nav-link text-danger" style="padding-top:15px; display:inline-block; font-weight:bold;">Admin Mode</span></li>
+                            <% } else { %>
+                                <li><a href="SellingItemPage.aspx" class="nav-link text-warning">Sell Item</a></li>
+                                <li><a href="MySellingPage.aspx" class="nav-link">My Listings</a></li>
+                                <li><a href="ViewResultPage.aspx" class="nav-link">Results</a></li>
+                                <li><span class="nav-link text-info" style="padding-top:15px; display:inline-block;">Welcome, <%= Session["FullName"] %></span></li>
+                            <% } %>
+                            <li><asp:LinkButton ID="btnLogout" runat="server" OnClick="btnLogout_Click" CssClass="nav-link" CausesValidation="false">Logout</asp:LinkButton></li>
+                        <% } %>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container">
+            <asp:ContentPlaceHolder id="ContentPlaceHolder1" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <footer class="text-center">
+            <div class="container">
+                <p>&copy; 2026 AUCTION.IO - Enterprise Auction Management. All rights reserved.</p>
+                <small class="text-muted">Legacy Oracle 11G & .NET 4.0 Backend</small>
+            </div>
+        </footer>
+    </form>
+
+    <!-- jQuery and Bootstrap JS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+</body>
+</html>
